@@ -3,6 +3,7 @@ package com.education.rag.security.jwt;
 import java.io.IOException;
 import java.util.List;
 
+import com.education.rag.entity.User;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,9 +25,11 @@ public class JwtFilter extends OncePerRequestFilter {
     }
 
     @Override
-    protected void doFilterInternal(  HttpServletRequest request,
-                                      HttpServletResponse response,
-                                      FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
 
         final String authHeader = request.getHeader("Authorization");
 
@@ -40,19 +43,29 @@ public class JwtFilter extends OncePerRequestFilter {
         try {
             final String email = jwtUtil.extractEmail(token);
 
-            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                if (jwtUtil.isTokenValid(token, email)) {
-                    final String role = jwtUtil.extractRole(token);
+            if (email != null
+                    && SecurityContextHolder.getContext().getAuthentication() == null
+                    && jwtUtil.isTokenValid(token, email)) {
+                final String role = jwtUtil.extractRole(token);
 
-                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                            email, null, List.of(new SimpleGrantedAuthority("ROLE_" + role))
-                    );
-                    SecurityContextHolder.getContext().setAuthentication(authToken);
-                }
+                // Only roles represented by the application's domain enum may
+                // become Spring Security authorities.
+                final User.Role validatedRole = User.Role.valueOf(role);
+                UsernamePasswordAuthenticationToken authToken =
+                        new UsernamePasswordAuthenticationToken(
+                                email,
+                                null,
+                                List.of(
+                                        new SimpleGrantedAuthority(
+                                                "ROLE_" + validatedRole.name()
+                                        )
+                                )
+                        );
+                SecurityContextHolder.getContext().setAuthentication(authToken);
             }
         } catch (Exception e) {
-            // Invalid/expired token — let it pass through unauthenticated,
-            // Spring Security will block protected routes with 401/403
+            // Invalid/expired token or unknown role: continue unauthenticated.
+            SecurityContextHolder.clearContext();
         }
 
         filterChain.doFilter(request, response);
