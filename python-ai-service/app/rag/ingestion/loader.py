@@ -1,5 +1,5 @@
 from io import BytesIO
-from zipfile import BadZipFile, ZipFile
+from zipfile import ZipFile
 
 from docx import Document as DocxDocument
 from pypdf import PdfReader
@@ -28,7 +28,7 @@ def load_document(content: bytes, file_ext: str) -> str:
                     raise ValueError("Invalid DOCX document structure")
             document = DocxDocument(BytesIO(content))
             text = "\n".join(paragraph.text for paragraph in document.paragraphs)
-        except (BadZipFile, KeyError, OSError) as exc:
+        except Exception as exc:
             raise ValueError("Invalid or unreadable DOCX document") from exc
     else:
         raise ValueError(f"Unsupported file type: {extension}")
