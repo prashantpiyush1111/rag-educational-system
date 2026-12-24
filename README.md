@@ -1,6 +1,19 @@
 # RAG Educational System
 
+[![CI Pipeline](https://github.com/prashantpiyush1111/rag-educational-system/actions/workflows/ci.yml/badge.svg)](https://github.com/prashantpiyush1111/rag-educational-system/actions/workflows/ci.yml)
+
 A multi-service educational assistant that answers questions grounded in user-uploaded documents. The browser talks only to the Java gateway; Java owns JWT authentication, user/document metadata, query logs and feedback, and forwards RAG work to the private Python service. ChromaDB remains the vector store.
+
+## Screenshots
+
+**Chat with source citation**
+![Chat](docs/screenshots/chat.png)
+
+**Documents**
+![Documents](docs/screenshots/documents.png)
+
+**Dashboard**
+![Dashboard](docs/screenshots/dashboard.png)
 
 ## Architecture
 
@@ -11,15 +24,16 @@ Browser / React + Vite
 Nginx (port 8080; /api -> Java)
         |
         v
-Java Spring Boot 3 / JWT / JPA / Redis (API 8080; private actuator 9090)
-  |             |                 |
-  v             v                 v
-PostgreSQL     Redis          Python FastAPI (private, port 8000)
+Java Spring Boot 3 / JWT / JPA (API 8080; private actuator 9090)
+  |                               |
+  v                               v
+PostgreSQL                      Python FastAPI (private, port 8000)
 rag_system                    X-API-Key + X-User-Id
                                   |
                                   v
                            ChromaDB persistent volume
                            Groq LLM + embeddings
+                           Redis query cache
 ```
 
 PostgreSQL is the system of record for users, documents, query logs and feedback. Chroma metadata includes `user_id` and retrieval is restricted to that user. Python is not published to the host in the root Compose setup.
@@ -27,7 +41,7 @@ PostgreSQL is the system of record for users, documents, query logs and feedback
 ## Stack
 
 - Frontend: React 18, Vite, React Router, Axios, Vitest and React Testing Library
-- Gateway/API: Java 17, Spring Boot 3, Spring Security, JWT, JPA, PostgreSQL, Redis, Micrometer Prometheus
+- Gateway/API: Java 17, Spring Boot 3, Spring Security, JWT, JPA, PostgreSQL, Micrometer Prometheus
 - RAG: Python 3.11, FastAPI, ChromaDB, sentence-transformers, Groq, Redis, Prometheus client
 - Deployment: Docker Compose and Nginx
 
