@@ -13,7 +13,7 @@ def embed_chunks(chunks: list[dict]) -> list[dict]:
     embedded_chunks = []
     for i, chunk in enumerate(chunks):
         embedded_chunks.append({
-            "id": f"{chunk['source']}_{chunk['chunk_index']}",
+            "id": chunk["id"],
             "text": chunk["text"],
             "source": chunk["source"],
             "embedding": embeddings[i].tolist()

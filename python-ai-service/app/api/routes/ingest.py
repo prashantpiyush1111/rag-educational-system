@@ -1,3 +1,4 @@
+import logging
 from fastapi import APIRouter,UploadFile,File,HTTPException,Depends,Header,Form
 from starlette.concurrency import run_in_threadpool
 from app.config.settings import settings
@@ -30,7 +31,7 @@ async def upload_document(file:UploadFile=File(...),user_id:str|None=Form(defaul
   return {"status":"success","filename":filename,"chunks_created":len(embedded)}
  except ValueError as exc:raise HTTPException(status_code=400,detail=str(exc)) from exc
  except HTTPException:raise
- except Exception as exc:raise HTTPException(status_code=500,detail="Could not process uploaded document") from exc
+ except Exception as exc:logging.exception("Upload failed");raise HTTPException(status_code=500,detail="Could not process uploaded document") from exc
 
 @router.get("/",dependencies=[Depends(verify_api_key)])
 async def get_documents(x_user_id:str|None=Header(default=None)):
