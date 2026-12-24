@@ -164,3 +164,24 @@ The GitHub Actions CI workflow runs those jobs and Docker build checks on pushes
 - `database/postgresql/init.sql`: PostgreSQL schema
 - `docker-compose.yml`: canonical stack
 - `frontend/nginx.conf`: static SPA hosting and API reverse proxy
+
+## Project status
+
+Runs locally with Docker Compose. It is not deployed to a public server.
+
+The Kubernetes manifests in `infrastructure/kubernetes` are work in progress and are not ready to use.
+
+## Known limitations
+
+- CORS allows only `localhost` origins.
+- Slow document uploads can time out in the Java gateway while processing continues in the AI service.
+- Text inside DOCX tables is not extracted.
+- Retrieval has no relevance threshold.
+- Chat history is kept in memory and is lost when the AI service restarts.
+
+## Future improvements
+
+- Background processing for large uploads
+- Relevance filtering and reranking by default
+- Rate limiting on login and query endpoints
+- Working Kubernetes deployment
