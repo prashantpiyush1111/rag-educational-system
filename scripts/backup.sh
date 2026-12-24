@@ -1,21 +1,11 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-BACKUP_DIR="./backups/$TIMESTAMP"
-
+BACKUP_DIR="./backups/$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$BACKUP_DIR"
 
-echo "Starting backup at $TIMESTAMP..."
-
-if [ -d "python-ai-service/data/chroma_db" ]; then
-  echo "Backing up ChromaDB..."
-  cp -r python-ai-service/data/chroma_db "$BACKUP_DIR/chroma_db"
-fi
-
-if command -v pg_dump &> /dev/null; then
-  echo "Backing up PostgreSQL..."
-  pg_dump -U "${DB_USER:-postgres}" -h "${DB_HOST:-localhost}" "${DB_NAME:-rag_db}" > "$BACKUP_DIR/postgres_dump.sql"
-fi
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$BACKUP_DIR/postgres_dump.sql"
+docker compose cp python-ai-service:/data/chroma "$BACKUP_DIR/chroma"
 
 echo "Backup completed: $BACKUP_DIR"
