@@ -1,2 +1,0 @@
-# Run the canonical root docker-compose.yml with production secrets and a TLS reverse proxy.
-services: {}

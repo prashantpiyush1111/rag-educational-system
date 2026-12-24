@@ -54,7 +54,7 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Open http://localhost:8080. The root Compose file publishes only Nginx, PostgreSQL and Redis. Java and Python are internal Compose services. On first startup, PostgreSQL initializes the `rag_system` database and creates the tables from `database/postgresql/init.sql`. If you already have an old local postgres volume, initialization scripts will not rerun automatically.
+Open http://localhost:8080. The root Compose file publishes only the frontend (Nginx) on port 8080. Java and Python are internal Compose services. On first startup, PostgreSQL initializes the `rag_system` database and creates the tables from `database/postgresql/init.sql`. If you already have an old local postgres volume, initialization scripts will not rerun automatically.
 
 ## Run services separately
 

@@ -1,2 +1,0 @@
-# Canonical stack lives in root docker-compose.yml; run docker compose from repository root.
-services: {}

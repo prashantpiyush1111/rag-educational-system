@@ -28,7 +28,7 @@ const FEATURES = [
   {
     id: "03",
     title: "See the source",
-    body: "Every answer is traced back to the page and passage it came from.",
+    body: "Every answer is shown with the source file it came from.",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function Home() {
 
         <p className="home-hero__subtitle">
           Upload your course material once. Ask questions about it forever —
-          every answer points back to the exact page it came from.
+          every answer shows which file it came from.
         </p>
 
         <div className="home-hero__actions">

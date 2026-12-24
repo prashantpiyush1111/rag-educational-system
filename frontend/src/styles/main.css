@@ -581,3 +581,33 @@ button {
     gap: 16px;
   }
 }
+/* ---------- App shell ---------- */
+.app-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; border-bottom: 1px solid var(--color-border); }
+.brand { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.app-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.app-header nav a { color: var(--color-text-muted); }
+.app-header nav a.active { color: var(--color-accent); }
+.nav-user { font-size: 14px; }
+
+section.page { position: static; transform: none; width: 100%; height: auto; max-width: var(--max-width); margin: 0 auto; padding: 32px 20px; background: none; border: 0; }
+
+/* ---------- Buttons and inputs ---------- */
+.app-header button, .auth-card button, .chat-interface button, .document-upload button, .document-list button { padding: 8px 16px; border: 0; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-bg); font-weight: 600; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Auth ---------- */
+.auth-card form, .auth-card label { display: flex; flex-direction: column; gap: 8px; }
+.auth-card form { gap: 14px; }
+.auth-card input { width: 100%; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); }
+
+/* ---------- Chat, documents, dashboard ---------- */
+.chat-message { padding: 12px 16px; border-radius: var(--radius-sm); background: var(--color-surface-raised); }
+.chat-message p { white-space: pre-wrap; }
+.chat-feedback { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.chat-error, [role="alert"] { color: var(--color-danger); }
+.document-upload { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.document-list ul { list-style: none; padding: 0; }
+.document-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.metric-card { padding: 20px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.metric-card p { font-size: 28px; color: var(--color-accent); margin: 0; }
