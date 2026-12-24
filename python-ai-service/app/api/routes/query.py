@@ -40,12 +40,15 @@ async def query_documents(
     conversation_key = f"{x_user_id}:{session}"
 
     try:
-        cached = get_cached_response(request.question, request.top_k, x_user_id)
-        if cached is not None:
-            return QueryResponse(**cached)
+        history = get_history(conversation_key)
+        # A follow-up depends on its chat, so only first questions use the cache.
+        if not history:
+            cached = get_cached_response(request.question, request.top_k, x_user_id)
+            if cached is not None:
+                append_turn(conversation_key, request.question, cached["answer"])
+                return QueryResponse(**cached)
 
         with REQUEST_LATENCY_SECONDS.time():
-            history = get_history(conversation_key)
             chunks = await run_in_threadpool(
                 retrieve_relevant_chunks,
                 request.question,
@@ -69,7 +72,8 @@ async def query_documents(
                 "sources": sorted({chunk["source"] for chunk in chunks}),
                 "question": request.question,
             }
-            set_cached_response(request.question, request.top_k, data, x_user_id)
+            if not history:
+                set_cached_response(request.question, request.top_k, data, x_user_id)
             append_turn(conversation_key, request.question, answer)
             return QueryResponse(**data)
     except HTTPException:
